@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head meta charset="UTF-8">
+<title>Компьютер &laquo;Омега&raquo;&colon; порты ввода-вывода</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<h2>
+Компьютер &laquo;Омега&raquo;&colon; порты ввода-вывода
+</h2>
+
+<p>
+Дешифрация адресов портов ввода/вывода, то есть формирование логического сигнала при обращении процессора к порту,
+реализована в <a href="./bom.html#U12_13_14">U12</a>. Полученный логический сигнал разрешает чтение/запись
+процессором данных, находящихся в логическом элементе-регистре или внутреннем регистре контроллера.
+Некоторые порты имеют &laquo;зеркальных&raquo; двойников (в этом случае номера портов указаны через косую черту)
+&mdash; то есть для обращения к регистру устройства можно использовать или основной, или &laquo;зеркальный&raquo; порт.
+</p>
+
+
+<center><table>
+	<tr style="background-color: #cccccc">
+		<td colspan="2" style="text-align: center;">
+			<b>Порты принтера (реализованы в <a href="./bom.html#U23_24">U24</a>, <a href="./bom.html#U34_35_36">U35A</a>, <a href="./bom.html#U33">U33A</a>, <a href="./bom.html#U37_38_39">U37B</a>, <a href="./bom.html#U37_38_39">U37C</a>)</b>
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0x90/0x92
+		</td>
+		<td style="padding-left: 1cm">
+			Запись&colon; строб готовности данных (бит 0).<br/>
+			Чтение&colon;	готовность/занятость (бит 1).
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">0x91/0x93</td>
+		<td style="padding-left: 1cm">
+			Запись&colon; байт данных для передачи в принтер.
+		</td>
+	</tr>
+	<tr style="background-color: #cccccc">
+		<td colspan="2" style="text-align: center;">
+			<b>Порты видеопроцессора (реализованы в <a href="./bom.html#U3">U3</a>)</b>
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0x98
+		</td>
+		<td style="padding-left: 1cm">
+			Чтение/запись&colon; VRAM Data.
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0x99
+		</td>
+		<td style="padding-left: 1cm">
+			Запись&colon; Register Select / VRAM Address / Register setup.<br/>
+			Чтение&colon; регистр состояния.
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0x9A
+		</td>
+		<td style="padding-left: 1cm">
+			Запись&colon; регистр палитры.
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0x9B
+		</td>
+		<td style="padding-left: 1cm">
+			Запись&colon; регистр косвенной записи.
+		</td>
+	</tr>
+	<tr style="background-color: #cccccc">
+		<td colspan="2" style="text-align: center;">
+			<b>Порты аудиопроцессора (реализованы в <a href="./bom.html#U4">U4</a>)</b>
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0xA0
+		</td>
+		<td style="padding-left: 1cm">
+			Запись&colon; номер внутреннего регистра.
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0xA1
+		</td>
+		<td style="padding-left: 1cm">
+			Запись&colon; значение внутреннего регистра.
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0xA2
+		</td>
+		<td style="padding-left: 1cm">
+			Чтение&colon; значение внутреннего регистра.
+		</td>
+	</tr>
+	<tr style="background-color: #cccccc">
+		<td colspan="2" style="text-align: center;">
+			<b>Порты программируемого параллельного интерфейса (реализованы в <a href="./bom.html#U2">U2</a>)</b>
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0xA8
+		</td>
+		<td style="padding-left: 1cm">
+			Port A, запись&colon; регистр выбора первичных слотов, отображаемых в адресное пространство &mdash;<br/>
+			биты 0,1&colon; номер первичного слота для адресов 0000-3FFF (страница 0)&semi;<br/>
+			биты 2,3&colon; номер первичного слота для адресов 4000-7FFF (страница 1)&semi;<br/>
+			биты 4,5&colon; номер первичного слота для адресов 8000-BFFF (страница 2)&semi;<br/>
+			биты 6,7&colon; номер первичного слота для адресов C000-FFFF (страница 3).
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0xA9
+		</td>
+		<td style="padding-left: 1cm">
+			Port B, чтение &mdash; входные сигналы от рядов матрицы клавиатуры, 8 бит.
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0xAA
+		</td>
+		<td style="padding-left: 1cm">
+			Port C, запись &mdash;<br/>
+			биты 0-3: выходные сигналы колонок матрицы клавиатуры&semi;<br/>
+			бит 4&colon; старт/стоп магнитофона&semi;<br/>
+			бит 5&colon; выход записи на магнитофон&semi;<br/>
+			бит 6&colon; выход сигнала индикатора CAPS&semi;<br/>
+			бит 7&colon; выход звука нажатия клавиши.
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0xAB
+		</td>
+		<td style="padding-left: 1cm">
+			Чтение/запись&colon; регистр управления, настраивается при инициализации
+		</td>
+	</tr>
+	<tr style="background-color: #cccccc">
+		<td colspan="2" style="text-align: center;">
+			<b>Порты часов реального времени (реализованы в <a href="./bom.html#U5">U5</a>, <a href="./bom.html#U27">U27</a>)</b>
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0xB4/0xB6
+		</td>
+		<td style="padding-left: 1cm">
+			Запись&colon; выбор внутреннего регистра.
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0xB5/0xB7
+		</td>
+		<td style="padding-left: 1cm">
+			Чтение&colon; данные внутреннего регистра.
+		</td>
+	</tr>
+	<tr style="background-color: #cccccc">
+		<td colspan="2" style="text-align: center;">
+			<b>Выбор страницы памяти (реализован в <a href="./bom.html#U37_38_39">U37A</a>, <a href="./bom.html#U37_38_39">U37D</a>, <a href="./bom.html#U15_16_17_18">U15-U18</a>)</b>
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0xFC
+		</td>
+		<td style="padding-left: 1cm">
+			Страница расширенного ОЗУ для адресного пространства 0000-3FFF (страница 0).
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0xFD
+		</td>
+		<td style="padding-left: 1cm">
+			Страница расширенного ОЗУ для адресного пространства 4000-7FFF (страница 1).
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0xFE
+		</td>
+		<td style="padding-left: 1cm">
+			Страница расширенного ОЗУ для адресного пространства 8000-BFFF (страница 2).
+		</td>
+	</tr>
+	<tr>
+		<td style="vertical-align: middle;">
+			0xFF
+		</td>
+		<td style="padding-left: 1cm">
+			Страница расширенного ОЗУ для адресного пространства C000-FFFF (страница 3).
+		</td>
+	</tr>
+	<tr>
+		<td colspan="2" style="padding-left: 1cm">
+			Запись&colon; устанавливает линии A16-A21 для выбора страницы расширенного ОЗУ.<br/>
+			Чтение&colon; записанное значение через маску переключателей <a href="./bom.html#JP7_8">JP8</a>.
+		</td>
+	</tr>
+</table></center>
+
+</body>
+</html>
